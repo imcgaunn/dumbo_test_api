@@ -7,7 +7,8 @@ rm -rf target/*
 [tasks.build-docker]
 description = "build as a docker image"
 run = """
-docker buildx build . --load -t harbor.homelab.mcgaunn.com/library/dumbo-test-api:latest
+DUMBO_VERSION=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[0].version')
+docker buildx build . --load -t harbor.homelab.mcgaunn.com/library/dumbo-test-api:$DUMBO_VERSION
 """
 
 [tasks.build]
