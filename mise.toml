@@ -1,0 +1,23 @@
+[tasks.clean]
+description = "remove build files"
+run = """
+rm -rf target/*
+"""
+
+[tasks.build-docker]
+description = "build as a docker image"
+run = """
+docker buildx build . --load -t harbor.homelab.mcgaunn.com/library/dumbo-test-api:latest
+"""
+
+[tasks.build]
+description = "perform a local release build"
+run = """
+cargo build --release
+"""
+
+[tasks.build-debug]
+description = "perform a local debug build"
+run = """
+cargo build
+"""
